@@ -77,3 +77,6 @@ Caveats: CFG component only (full MANDO also merges a call graph); confirm with 
 40. **MANDO crashes on every solc 0.4.10 contract (4/4).** insecure_transfer.sol, timelock.sol, etherstore.sol (textbook reentrancy), 0x0cbe…acc9.sol → KeyError 'lines'. Version-dependent failure.
 41. **Missing compiler → compile failure.** parity_wallet_bug_1.sol (pragma 0.4.9, unavailable) silently compiled with 0.4.25 and failed (Parity wallet exploit contract).
 42. **Zhuang family misses reentrancy via high-level/modifier calls.** modifier_reentrancy.sol (external call inside modifier supportsToken(), no call.value) and spank_chain_payment.sol (real SpankChain exploit; external calls via token.transfer(...) and _spender.call(...) without .value) → empty graphs. Text matching on '.call.value' cannot see high-level external calls, although they compile to the same CALL opcode (cf. Ressi et al.).
+
+### Ressi et al. benchmarks (github.com/ca-foscari-reentrancy-research-group/reentrancy-detection-llms, DSN 2026)
+43. **Benchmark count inconsistencies.** README: Aggregated Benchmark = 436 contracts (122 reentrant, 314 safe); repository contains 432 .sol files. README: RSD = "154 unique contracts" and "150 scenarios"; RSD/src contains 143 files (all pragma ^0.8.20). Paper text and Table II also disagree (122/314 vs 120/312).
