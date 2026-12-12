@@ -1,0 +1,7 @@
+dataset type      mutants  orig_usable  UNCHANGED(of usable)  mutant_errors
+AGG     cei            91           81        18 ( 22.2%)              0
+AGG     guardNR       113           99        99 (100.0%)              0
+AGG     guardNoR      113           99        33 ( 33.3%)              0
+SBC     cei            21           21         0 (  0.0%)              0
+SBC     guardNR        29           29        29 (100.0%)              0
+SBC     guardNoR       29           29        20 ( 69.0%)              0
