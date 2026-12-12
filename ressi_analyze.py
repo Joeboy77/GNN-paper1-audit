@@ -20,7 +20,7 @@ for ds in ("RSD", "AGG"):
         mixed = [c for c in cls.values() if len(c) == 2]
         best = sum(max(c.values()) for c in cls.values())
         print(f"  {nm:17s}: {len(S)} graphs, {len(cls)} distinct inputs, {len(mixed)} mixed-label inputs "
-              f"covering {sum(sum(c.values()) for c in mixed)} contracts | MAX POSSIBLE ACCURACY = {best}/{len(S)} = {best/len(S):.3f}")
+              f"covering {sum(sum(c.values()) for c in mixed)} contracts | MAX POSSIBLE ACCURACY = {best}/{len(S) or 0} = {(best/len(S) if S else 0):.3f}")
 print("\n===== RSD: VULNERABLE vs SAFE PAIRS (same scenario) =====")
 R = [r for r in rows if r["ds"] == "RSD"]
 grp = defaultdict(list)

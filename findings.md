@@ -80,3 +80,10 @@ Caveats: CFG component only (full MANDO also merges a call graph); confirm with 
 
 ### Ressi et al. benchmarks (github.com/ca-foscari-reentrancy-research-group/reentrancy-detection-llms, DSN 2026)
 43. **Benchmark count inconsistencies.** README: Aggregated Benchmark = 436 contracts (122 reentrant, 314 safe); repository contains 432 .sol files. README: RSD = "154 unique contracts" and "150 scenarios"; RSD/src contains 143 files (all pragma ^0.8.20). Paper text and Table II also disagree (122/314 vs 120/312).
+
+### Experiment 7: Ressi et al. benchmarks (ressi_extract.py / ressi_analyze.py; results/ressi_rows.jsonl)
+44. **RSD (143, solc 0.8.20) – Zhuang family: 143/143 empty graphs**; all 99 reentrant–safe pairs get IDENTICAL input; representation ceiling = 72/143 = 0.503 (chance).
+45. **RSD – MANDO: 0/143 (published and path-fixed).** Error: "Invalid option to --combined-json: compact-format" – pinned crytic-compile 0.2.0 passes an option rejected by newer solc (here 0.8.20). Published toolchain cannot build graphs for modern contracts.
+46. **AGG (432; 120 reentrant / 312 safe) – Zhuang: 21/120 reentrant contracts (17.5%) have no usable graph** (11 empty, 10 IndexError crashes; 15 crashes overall). MANDO path-fixed: 427/432 graphs (5 safe contracts fail compilation); MANDO published: 0/432.
+47. **AGG ceilings: Zhuang 404/417 = 0.969 (78 distinct inputs; 3 mixed-label inputs covering 308 contracts); MANDO 427/427 = 1.000 (244 distinct inputs, no mixed-label collisions).** High ceilings reflect a benchmark shortcut, not fidelity: Zhuang's graph is non-empty ≈ ".call.value present"; rule "non-empty ⇒ reentrant" ≈ 391/417 = 93.8%.
+48. **Possible near-duplicates in AGG:** 427 MANDO graphs collapse to 244 distinct type-only inputs → check duplicate structure (leakage risk under random splits, Arp P3).
