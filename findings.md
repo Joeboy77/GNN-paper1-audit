@@ -93,3 +93,8 @@ Caveats: CFG component only (full MANDO also merges a call graph); confirm with 
 50. **RSD: shortcut collapses.** Best regex MCC 0.20 (any external call); old-syntax regex MCC 0; value-call regex MCC 0.097. Always-"reentrant" = F1 0.664 (balanced classes) → F1 is misleading on RSD; report MCC.
 51. **SmartBugs Curated: ".call.value" → recall 0.935, F1 0.611, MCC 0.516** (reentrancy vs all other categories).
 52. **Interpretation:** the Zhuang-family graph is non-empty iff '.call.value' is present, i.e. it encodes the regex shortcut; high scores on legacy benchmarks reflect this benchmark artefact. All GNN detectors should be compared against this trivial baseline (none of the reviewed papers does; Arp P6).
+
+### Experiment 9: duplicates in the Aggregated Benchmark (dups.py)
+53. **Textual near-duplicates remain:** 432 contracts → 419 distinct after removing comments/whitespace (11 groups, 24 contracts, 13 redundant copies); all groups label-pure.
+54. **Structural duplication is large:** MANDO type-only graphs: 427 → 244 distinct; 41 groups cover 224 contracts (52%), all label-pure. Two groups contain 53 and 48 SAFE contracts (101/312 safe = 32% in two structures).
+55. **Implications:** (a) random splits place structural twins (same label) in train and test → accuracy can come from memorisation (Arp P3); explains MANDO ceiling = 1.000. (b) Safe-set composition suggests sampling bias from regex-based selection (Arp P1). Group-aware splits needed.
