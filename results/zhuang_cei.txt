@@ -1,0 +1,24 @@
+== GNNSCVulDetector (GNNSCVulDetector/tools/reentrancy/AutoExtractGraph.py)
+  old_vuln.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL']], [['S', 'VAR1', 'S', 3, 'FW'], ['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'RG']])
+  old_fixed_cei.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'ASSIGN']], [['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'R
+     identical to old_vuln? False
+  old_nocall.sol: ([['S', 'S', 'NoLimit', ['NULL'], 0, 'NULL'], ['W0', 'W0', 'NoLimit', ['NULL'], 0, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL']], [])
+     identical to old_vuln? False
+  old_guard_nonReentrant.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL']], [['S', 'VAR1', 'S', 3, 'FW'], ['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'RG']])
+     identical to old_vuln? True
+== CGE (GPSCVulDetector/graph_extractor_example/GraphExtractor.py)
+  old_vuln.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL']], [['S', 'VAR1', 'S', 3, 'FW'], ['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'RG']])
+  old_fixed_cei.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'ASSIGN']], [['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'R
+     identical to old_vuln? False
+  old_nocall.sol: ([['S', 'S', 'NoLimit', ['NULL'], 0, 'NULL'], ['W0', 'W0', 'NoLimit', ['NULL'], 0, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL']], [])
+     identical to old_vuln? False
+  old_guard_nonReentrant.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL']], [['S', 'VAR1', 'S', 3, 'FW'], ['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'RG']])
+     identical to old_vuln? True
+== AME (AMEVulDetector/graph_generator_example/GraphGenerator.py)
+  old_vuln.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL']], [['S', 'VAR1', 'S', 3, 'FW'], ['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'RG']])
+  old_fixed_cei.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'ASSIGN']], [['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'R
+     identical to old_vuln? False
+  old_nocall.sol: ([['S', 'S', 'NoLimit', ['NULL'], 0, 'NULL'], ['W0', 'W0', 'NoLimit', ['NULL'], 0, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL']], [])
+     identical to old_vuln? False
+  old_guard_nonReentrant.sol: ([['S', 'S', 'NoLimit', ['W0'], 2, 'MSG'], ['W0', 'W0', 'NoLimit', ['NULL'], 1, 'NULL'], ['C0', 'C0', 'NoLimit', ['NULL'], 0, 'NULL'], ['VAR0', 'VAR0', 'W0', 1, 'BOOL'], ['VAR1', 'VAR1', 'W0', 1, 'BOOL']], [['S', 'VAR1', 'S', 3, 'FW'], ['VAR1', 'S', 'W0', 2, 'RG'], ['W0', 'VAR0', 'W0', 1, 'RG']])
+     identical to old_vuln? True
