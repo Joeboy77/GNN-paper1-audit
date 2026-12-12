@@ -87,3 +87,9 @@ Caveats: CFG component only (full MANDO also merges a call graph); confirm with 
 46. **AGG (432; 120 reentrant / 312 safe) – Zhuang: 21/120 reentrant contracts (17.5%) have no usable graph** (11 empty, 10 IndexError crashes; 15 crashes overall). MANDO path-fixed: 427/432 graphs (5 safe contracts fail compilation); MANDO published: 0/432.
 47. **AGG ceilings: Zhuang 404/417 = 0.969 (78 distinct inputs; 3 mixed-label inputs covering 308 contracts); MANDO 427/427 = 1.000 (244 distinct inputs, no mixed-label collisions).** High ceilings reflect a benchmark shortcut, not fidelity: Zhuang's graph is non-empty ≈ ".call.value present"; rule "non-empty ⇒ reentrant" ≈ 391/417 = 93.8%.
 48. **Possible near-duplicates in AGG:** 427 MANDO graphs collapse to 244 distinct type-only inputs → check duplicate structure (leakage risk under random splits, Arp P3).
+
+### Experiment 8: trivial text baselines (baseline.py; no graph, no training)
+49. **AGG: regex "value-call present" → acc 0.938, F1 0.892, MCC 0.850** (old-syntax-only regex: F1 0.879, MCC 0.831). Exceeds most detectors in Ressi et al. Table IV on the same benchmark (CodeBERT 0.87, classical ML ≤0.83, GPT-4o 0.86, GPT-4.1 0.88, gpt-oss 0.88, Oyente+ 0.83, Mythril 0.61); only Slither 0.92, o4-mini 0.93, o3-mini 0.96 higher.
+50. **RSD: shortcut collapses.** Best regex MCC 0.20 (any external call); old-syntax regex MCC 0; value-call regex MCC 0.097. Always-"reentrant" = F1 0.664 (balanced classes) → F1 is misleading on RSD; report MCC.
+51. **SmartBugs Curated: ".call.value" → recall 0.935, F1 0.611, MCC 0.516** (reentrancy vs all other categories).
+52. **Interpretation:** the Zhuang-family graph is non-empty iff '.call.value' is present, i.e. it encodes the regex shortcut; high scores on legacy benchmarks reflect this benchmark artefact. All GNN detectors should be compared against this trivial baseline (none of the reviewed papers does; Arp P6).
