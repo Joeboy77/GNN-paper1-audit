@@ -1,0 +1,6 @@
+1 random split         LogReg     n=427  acc 0.892±0.004  F1 0.804±0.008  MCC 0.730±0.010  test-with-twin-in-train 50%
+1 random split         RandForest n=427  acc 0.901±0.006  F1 0.807±0.012  MCC 0.748±0.016  test-with-twin-in-train 50%
+2 group split          LogReg     n=427  acc 0.874±0.012  F1 0.775±0.021  MCC 0.688±0.029  test-with-twin-in-train 0%
+2 group split          RandForest n=427  acc 0.880±0.005  F1 0.758±0.014  MCC 0.691±0.015  test-with-twin-in-train 0%
+3 dedup + random       LogReg     n=244  acc 0.807±0.009  F1 0.752±0.012  MCC 0.594±0.019  test-with-twin-in-train 0%
+3 dedup + random       RandForest n=244  acc 0.802±0.013  F1 0.715±0.020  MCC 0.583±0.028  test-with-twin-in-train 0%
