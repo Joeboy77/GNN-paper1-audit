@@ -1,0 +1,7 @@
+dataset type      mutants orig_ok invalid valid | MANDO unchanged | Zhuang unchanged (valid only)
+AGG     cei            91      33       1    32 |    5/32 (15.6%) | 3/28 (10.7%)
+AGG     guardNR       113      52       5    47 |     0/47 (0.0%) | 41/41 (100.0%)
+AGG     guardNoR      113      52       5    47 |     0/47 (0.0%) | 27/41 (65.9%)
+SBC     cei            21      20       0    20 |     1/20 (5.0%) | 0/20 (0.0%)
+SBC     guardNR        29      28       0    28 |     0/28 (0.0%) | 28/28 (100.0%)
+SBC     guardNoR       29      28       0    28 |     0/28 (0.0%) | 20/28 (71.4%)
