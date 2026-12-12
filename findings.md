@@ -117,3 +117,6 @@ WL subtree features (h=3) on MANDO type-only graphs (427 AGG), logistic regressi
 62. **Random splits leak: 50% of test contracts have a structural twin in training.** MCC 0.730/0.748 (random) → 0.688/0.691 (group split keeping twins together): leakage worth ~0.04–0.06 MCC.
 63. **Deduplicated AGG (244 graphs) drops to MCC 0.594/0.583.** Not a pure leakage measure (population changes: ERC20 template negatives removed), but shows duplicates inflate benchmark scores (Arp P1/P3).
 64. **A standard graph classifier on MANDO graphs is below the one-line regex under every split** (MCC 0.58–0.75 vs 0.850, finding 49). Consistent with findings 24/31: type-only graphs discard the call information the regex uses. Caveat: WL baseline, not MANDO's trained GNN.
+
+### Check C: Solidity >=0.6 entry points (zhuang_split.py; results/zhuang_split.txt)
+65. **CONFIRMED (finding 7): fallback() and receive() are invisible to the Zhuang splitter.** Identical vulnerable code (old .call.value syntax, pragma 0.6) gives 5 nodes / 3 edges in function withdraw() but 3 nodes / 0 edges in fallback() and in receive(). Line-based splitting only starts a function at the token 'function'.
