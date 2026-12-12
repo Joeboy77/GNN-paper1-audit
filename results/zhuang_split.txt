@@ -1,0 +1,3 @@
+v06_function.sol   5 nodes, 3 edges
+v06_fallback.sol   3 nodes, 0 edges
+v06_receive.sol    3 nodes, 0 edges

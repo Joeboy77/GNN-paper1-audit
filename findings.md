@@ -111,3 +111,9 @@ Reentrant contracts of SBC (31) and AGG (120). Three fixes per contract: OpenZep
 59. **Guard recognition is name-dependent at scale.** Identical lock code named noReentrancy leaves the graph unchanged in only 50/115 (SBC 20/28, AGG 30/87): renaming alone changes the outcome for 65 contracts. Scales finding 11.
 60. **MANDO sees every guard (0/126 unchanged for both names) but misses 24/102 CEI fixes (AGG 24/82 = 29.3%, SBC 0/20).** Rate is lower than the controlled test (finding 31), likely because real calls often sit inside require/if, so reordering changes the node-type sequence; when call and update are both plain EXPRESSION nodes the fix is invisible. Zhuang misses 17/93 CEI fixes (AGG 17/73, SBC 0/20).
 61. **Complementary failure confirmed at scale.** Zhuang: guard fix invisible 100%, CEI fix invisible 18%. MANDO: guard 0%, CEI 24%. Neither builder is sensitive to all reentrancy fixes; their blind spots differ.
+
+### Experiment B: split leakage on AGG (wl_split.py; results/split_leakage.txt)
+WL subtree features (h=3) on MANDO type-only graphs (427 AGG), logistic regression and random forest, 5-fold CV pooled, 5 seeds.
+62. **Random splits leak: 50% of test contracts have a structural twin in training.** MCC 0.730/0.748 (random) → 0.688/0.691 (group split keeping twins together): leakage worth ~0.04–0.06 MCC.
+63. **Deduplicated AGG (244 graphs) drops to MCC 0.594/0.583.** Not a pure leakage measure (population changes: ERC20 template negatives removed), but shows duplicates inflate benchmark scores (Arp P1/P3).
+64. **A standard graph classifier on MANDO graphs is below the one-line regex under every split** (MCC 0.58–0.75 vs 0.850, finding 49). Consistent with findings 24/31: type-only graphs discard the call information the regex uses. Caveat: WL baseline, not MANDO's trained GNN.
