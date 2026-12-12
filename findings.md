@@ -61,8 +61,16 @@ Files: old_vuln.sol, new_vuln.sol, old_guard_noReentrancy.sol, old_guard_nonReen
 Caveats: CFG component only (full MANDO also merges a call graph); confirm with exact isomorphism (nx.is_isomorphic with node/edge match).
 29. **MANDO's two graph builders use incompatible compiler paths.** control_flow_graph_generator.py uses '~/.solc-select/…' (never resolves); call_graph_generator.py uses '.solc-select/…' relative to the working directory (resolves only when run from $HOME). The published pipeline cannot produce both graphs without modification. Both swallow exceptions and return 0.
 30. **Merge links only function-level nodes.** combination helper maps call-graph nodes to CFG FUNCTION_NAME nodes by label; call-graph nodes without a CFG function counterpart are dropped ("is not existing"). To check: whether the external call itself is dropped.
+
 ### Experiment 5: MANDO full pipeline (CFG + call graph + merge; mando_full.py)
 31. **CONFIRMED by exact isomorphism (node + edge type match):** old_vuln.sol == old_fixed_cei.sol == old_nocall.sol under MANDO's full input. The vulnerable contract, its CEI fix and a call-free contract are indistinguishable to the model. (Supersedes the CFG-only caveat on finding 25.)
 32. **External call absent from the call graph.** For all call-containing contracts the call graph has only contract-function nodes and no edges; the low-level msg.sender.call(.value / {value:}) is not represented. (Answers finding 30: not dropped by the merge; never created.)
 33. **Correction to finding 26: guard linked at function level.** Full pipeline adds withdraw --internal_call--> noReentrancy()/nonReentrant(). CFG-only view lacks this link.
 34. **Dependency friction.** call_graph_generator.py needs pygraphviz and imports `from scipy.integrate._ivp.radau import C` (unused, apparently an editor auto-import), adding scipy as a dependency.
+
+### Experiment 6: coverage on SmartBugs Curated (143 contracts, all Solidity 0.4.x) – coverage.py, results/coverage_smartbugs.csv
+35. **MANDO as published: 0/143 graphs (100% failure)**, all "No such file or directory: '~/.solc-select/…'". Reentrancy: 0/31.
+36. **MANDO path-fixed: 138/143 (96.5%)**; 4 crash with KeyError 'lines', 1 invalid compilation. Reentrancy: 30/31.
+37. **Zhuang family (GNNSCVulDetector, CGE, AME): identical results**; 64/143 non-empty graphs (79 empty, expected for a reentrancy-only builder). Reentrancy: 29/31; **2 known-reentrant contracts get an empty graph** (bug invisible to the model).
+38. **Compiler availability:** pragmas 0.4.0, 0.4.2, 0.4.9 are not in the official solc binary list; MANDO silently falls back to 0.4.25 for these.
+39. **Benchmark age:** all 143 SmartBugs Curated contracts are Solidity 0.4.x, so the modern-syntax failure (finding 9) cannot appear in this benchmark's results.
