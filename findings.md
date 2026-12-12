@@ -120,3 +120,10 @@ WL subtree features (h=3) on MANDO type-only graphs (427 AGG), logistic regressi
 
 ### Check C: Solidity >=0.6 entry points (zhuang_split.py; results/zhuang_split.txt)
 65. **CONFIRMED (finding 7): fallback() and receive() are invisible to the Zhuang splitter.** Identical vulnerable code (old .call.value syntax, pragma 0.6) gives 5 nodes / 3 edges in function withdraw() but 3 nodes / 0 edges in fallback() and in receive(). Line-based splitting only starts a function at the token 'function'.
+
+### Check D: MANDO-HGT graph builder (ge-sc-transformer commit f791a855cd58b52420c7690200a90a415a449e1c)
+66. **MANDO-HGT uses MANDO's graph builder.** control_flow_graph_generator.py and call_graph_generator.py are byte-identical to ge-sc (0 differing lines), so the '~' path failure and the missing external-call node apply unchanged; the merge helper differs by 19 lines. Default node_feature in model_hgt.py is 'han' (visualize.py uses 'nodetype'): whether HGT's default features carry node text is still to check.
+
+### Check E: GNNSCVulDetector training data (train_data/reentrancy)
+67. **Unit of analysis = code fragments (confirms finding 4).** 4,948 train records from 184 contracts and 1,252 validation records from 123 contracts (~27 fragments per contract); tools/construct_fragment.py exists.
+68. **Validation set nearly duplicates the training set.** 122/123 validation contracts also appear in training; 1,238/1,252 validation records (98.9%) have an IDENTICAL input (graph + node features) in training; only 138 distinct inputs in train and 99 in validation; 192 validation records share their input with a differently labelled training record. The reported 0.897 (finding 1) measures recall of seen inputs, not generalisation (Arp P3).
