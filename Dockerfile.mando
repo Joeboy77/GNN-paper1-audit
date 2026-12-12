@@ -5,3 +5,5 @@ RUN pip install --no-cache-dir slither-analyzer==0.8.0 crytic-compile==0.2.0 sol
 COPY get_solc.py /tmp/get_solc.py
 RUN python /tmp/get_solc.py && /root/.solc-select/artifacts/solc-0.8.0 --version
 WORKDIR /ws
+RUN apt-get update && apt-get install -y --no-install-recommends graphviz libgraphviz-dev pkg-config && pip install --no-cache-dir pygraphviz==1.7 && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir scipy==1.6.3
