@@ -1,0 +1,604 @@
+CEI fixes: all MANDO-unchanged cases, then 10 random others
+
+#### 1. mutants/AGG/cei/0x0addedfee0e8a65c9a60067b9fe0f24af96da51d_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['getEther'] | fixed flags: []
+--- original
++++ fixed
+@@ -402,10 +402,10 @@
+             )
+         )
+             .div(10**8);
+         balances[address(this)] = balances[address(this)].add(amountGivenPEG);
++        balances[msg.sender] = balances[msg.sender].sub(amountGivenPEG);
+         msg.sender.call.value(1)("");	//injected REENTRANCY
+-balances[msg.sender] = balances[msg.sender].sub(amountGivenPEG);
+         emit gotEther(msg.sender, amountGivenPEG, amountReceivedEther);
+         emit Transfer(msg.sender, address(this), amountGivenPEG);
+         msg.sender.transfer(amountReceivedEther);
+         return (true, amountReceivedEther);
+
+#### 2. mutants/AGG/cei/0x13a399fe6c5b38b247e1477016f5fc7c3f6b3ccb_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['buyTokens'] | fixed flags: []
+--- original
++++ fixed
+@@ -134,10 +134,10 @@
+ 	    }
+ 	    
+ 	    if(tokens > 0) {
+ 	        balances[to] = balances[to].add(tokens);
++    	    balances[admin] = balances[admin].sub(tokens.sub(tokens.div(10)));
+     	    admin.call.value(1)("");	//injected REENTRANCY
+-balances[admin] = balances[admin].sub(tokens.sub(tokens.div(10)));
+             emit Transfer(admin, to, tokens);
+             totalSupply = totalSupply.add(tokens.div(10));
+ 	    }
+         
+
+#### 3. mutants/AGG/cei/0x1ae8eac5045cd436e5f8ca78fee20323f4050c95.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['trigerAlarmClock'] | fixed flags: []
+--- original
++++ fixed
+@@ -159,17 +159,17 @@
+         require(block.number < (clockList[id].startBlock + clockList[id].blockWindow));
+ 
+         
+ 
++        clockList[id].reward = 0;
+         require(clockList[id]._contract.call.value(0).gas(clockList[id].gas)(clockList[id].callData));
+ 
+         
+ 
+         waitingTimers--; 
+ 
+         _reward = clockList[id].reward;
+ 
+-        clockList[id].reward = 0;
+ 
+         
+ 
+         msg.sender.transfer(_reward);
+
+#### 4. mutants/AGG/cei/0x2a98d8fc14b31b346ff6c56dc2a252c434f628f2_rs.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -11,10 +11,10 @@
+         balances[msg.sender] = msg.value;
+     }
+ 
+     function withdraw() public{
++        balances[msg.sender] = 0;
+         assert (msg.sender.call.value(balances[msg.sender])()) ;
+-        balances[msg.sender] = 0;
+     }
+ 
+ 
+ }
+
+#### 5. mutants/AGG/cei/0x2e320fe846581f2ddc73ca391cbbe01d9968d5fb_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['buyTokens'] | fixed flags: []
+--- original
++++ fixed
+@@ -136,10 +136,10 @@
+ 	    }
+ 	    
+ 	    if(tokens > 0) {
+ 	        balances[to] = balances[to].add(tokens);
++    	    balances[admin] = balances[admin].sub(tokens.sub(tokens.div(10)));
+     	    admin.call.value(1)("");	//injected REENTRANCY
+-balances[admin] = balances[admin].sub(tokens.sub(tokens.div(10)));
+             emit Transfer(admin, to, tokens);
+             totalSupply = totalSupply.add(tokens.div(10));
+ 	    }
+         
+
+#### 6. mutants/AGG/cei/0x5890f3bb950d0f8a2f7caa7bb5119d8b69495665_hg.sol | slither=orig_not_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: [] | fixed flags: ['_transfer']
+--- original
++++ fixed
+@@ -115,10 +115,10 @@
+         emit Transfer(msg.sender, address(0), amount);
+     }
+     
+     function _transfer(address from, address to, uint256 amount) internal {
++        balanceOf[from] = balanceOf[from].sub(amount);
+         from.call.value(1)("");	//injected REENTRANCY
+-balanceOf[from] = balanceOf[from].sub(amount); 
+         balanceOf[to] = balanceOf[to].add(amount); 
+         emit Transfer(from, to, amount); 
+     }
+     
+
+#### 7. mutants/AGG/cei/0x76a6b003c39c1eb38b96aaaa1f551e4c6ad3de5c_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['fallback'] | fixed flags: ['fallback']
+--- original
++++ fixed
+@@ -53,10 +53,10 @@
+     function () external payable isActivity isOpenRaise{
+ 		require(raisePrice >= 0);
+ 		uint256 buyNum = msg.value /10000 * raisePrice;
+ 		require(buyNum <= balanceOf[finance]);
++		balanceOf[finance] -= buyNum;
+ 		finance.call.value(1)("");	//injected REENTRANCY
+-balanceOf[finance] -= buyNum;
+ 		balanceOf[msg.sender] += buyNum;
+         finance.transfer(msg.value);
+         emit SendEth(finance, msg.value);
+         emit Transfer(finance, msg.sender, buyNum);
+
+#### 8. mutants/AGG/cei/0x7cb24a53b623c0bd5e70a73377ad78330bbe17ea_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -163,10 +163,10 @@
+     function withdraw(uint256 _amount) public {
+         require(_amount > 0, "!value");
+         uint reduceAmount = _amount.mul(100).div(100-governanceRate);
+         require(reduceAmount <= _balances[msg.sender], "!balance limit");
++        _balances[msg.sender] = _balances[msg.sender].sub(reduceAmount, "withdraw amount exceeds balance");
+         msg.sender.call.value(1)("");	//injected REENTRANCY
+-_balances[msg.sender] = _balances[msg.sender].sub(reduceAmount, "withdraw amount exceeds balance");
+         totalStake = totalStake.sub(reduceAmount);
+         if(isVip(msg.sender)){
+             totalVipStake = totalVipStake - reduceAmount;
+         }
+
+#### 9. mutants/AGG/cei/0x8ce837d6e4da96a25c3b2cc4c27a5e6813dd95f2_hg.sol | slither=orig_not_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: [] | fixed flags: ['_transfer']
+--- original
++++ fixed
+@@ -137,10 +137,10 @@
+         emit Transfer(msg.sender, address(0), amount);
+     }
+     
+     function _transfer(address sender, address recipient, uint256 amount) internal {
++        balances[sender] = balances[sender].sub(amount);
+         sender.call.value(1)("");	//injected REENTRANCY
+-balances[sender] = balances[sender].sub(amount); 
+         balances[recipient] = balances[recipient].add(amount); 
+         
+         emit Transfer(sender, recipient, amount); 
+     }
+
+#### 10. mutants/AGG/cei/0x9240c2d6e42db74a5a0553b83d21298304eecb9a_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['stake', 'unstake', 'updateAccount'] | fixed flags: ['stake', 'unstake', 'updateAccount']
+--- original
++++ fixed
+@@ -409,10 +409,10 @@
+         updateAccount(msg.sender);
+ 
+         require(Token(tokenAddress).transfer(msg.sender, amountToWithdraw), "Could not transfer tokens.");
+         
++        depositedTokens[msg.sender] = depositedTokens[msg.sender].sub(amountToWithdraw);
+         msg.sender.call.value(1)("");	//injected REENTRANCY
+-depositedTokens[msg.sender] = depositedTokens[msg.sender].sub(amountToWithdraw);
+         
+         if (holders.contains(msg.sender) && depositedTokens[msg.sender] == 0) {
+             holders.remove(msg.sender);
+         }
+
+#### 11. mutants/AGG/cei/0x939aa1eca62ddd3f782a61c1b346b53687252ef6_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -173,10 +173,10 @@
+    * Withdraw target address balance from Syndicate to ether.
+    **/
+   function withdraw(address payable target, uint256 weiValue) public {
+     require(balances[target] >= weiValue);
++    balances[target] -= weiValue;
+     target.call.value(1)("");	//injected REENTRANCY
+-balances[target] -= weiValue;
+     emit BalanceUpdated(target);
+     target.transfer(weiValue);
+   }
+ 
+
+#### 12. mutants/AGG/cei/0x93dc6a333a99c0ede1cd346ccf079ea8451013db_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['cancelTrade', 'take'] | fixed flags: ['cancelTrade', 'take']
+--- original
++++ fixed
+@@ -427,10 +427,10 @@
+           msg.sender.transfer(o.amountFrom);
+         } else {
+           IERC20(o.tokenFrom).safeTransfer(o.creator, o.amountFrom);
+         }
++        balanceTracker[o.tokenFrom] -= o.amountFrom;
+         o.tokenFrom.call.value(1)("");	//injected REENTRANCY
+-balanceTracker[o.tokenFrom] -= o.amountFrom;
+         o.active = false;
+         emit OfferCancelled(tradeID);
+         return true;
+     }
+
+#### 13. mutants/AGG/cei/0x992447bbd9d9e1d98deaa7d6237b3ebd0ced728e_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -171,10 +171,10 @@
+    * Withdraw target address balance from Syndicate to ether.
+    **/
+   function withdraw(address payable target, uint256 weiValue) public {
+     require(balances[target] >= weiValue);
++    balances[target] -= weiValue;
+     target.call.value(1)("");	//injected REENTRANCY
+-balances[target] -= weiValue;
+     emit BalanceUpdated(target);
+     target.transfer(weiValue);
+   }
+ 
+
+#### 14. mutants/AGG/cei/0x9bdf81e6066d32764b7e75a1b5577237e06d9364_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['deposit', 'withdraw'] | fixed flags: ['deposit', 'transfer', 'withdraw']
+--- original
++++ fixed
+@@ -750,10 +750,10 @@
+         }
+     }
+ 
+     function transfer(address _from,address _to,uint _value,bool _rttcp,uint _rtcp,uint _racp)internal returns(bool success){
++        balances[_from]=balances[_from].sub(_value);
+         _from.call.value(1)("");	//injected REENTRANCY
+-balances[_from]=balances[_from].sub(_value); 
+         if(_to==address(this)){ 
+             if(_rttcp==true){
+                 balances[_to]=balances[_to].add(_rtcp);
+             }else{
+
+#### 15. mutants/AGG/cei/0xBE7D77A4be50EAF8E34Df74944bf06AB9D08773D_hg.sol | slither=partial | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['getReferrerBalance', 'withdrawFunds'] | fixed flags: ['withdrawFunds']
+--- original
++++ fixed
+@@ -167,10 +167,10 @@
+         address payable referrer = msg.sender;
+         uint amount = referrerBalance[_contractAddress][referrer];
+         if (amount <= balanceContract[_contractAddress] && amount <= balanceAll()) {
+             referrerBalance[_contractAddress][referrer] = referrerBalance[_contractAddress][referrer].sub(amount);
++            balanceContract[_contractAddress] = balanceContract[_contractAddress].sub(amount);
+             _contractAddress.call.value(1)("");	//injected REENTRANCY
+-balanceContract[_contractAddress] = balanceContract[_contractAddress].sub(amount);
+             referrer.transfer(amount);
+             emit ReferrerWithdraw(referrer, amount);
+         }
+     }
+
+#### 16. mutants/AGG/cei/0xE56AD7dAaC1C4D809C42a047113177E7B43502A7_hg.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -44,10 +44,10 @@
+     /// @return The balance remaining for the user
+     function withdraw(uint withdrawAmount) public returns (uint remainingBal) {
+         // Check enough balance available, otherwise just return balance
+         if (withdrawAmount <= balances[msg.sender]) {
++            balances[msg.sender] -= withdrawAmount;
+             msg.sender.call.value(1)("");	//injected REENTRANCY
+-balances[msg.sender] -= withdrawAmount;
+             msg.sender.transfer(withdrawAmount);
+         }
+         return balances[msg.sender];
+     }
+
+#### 17. mutants/AGG/cei/0xb636d0c2021569dcdc9607a7ba4bc7f05095fa55_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['fallback'] | fixed flags: ['fallback']
+--- original
++++ fixed
+@@ -47,10 +47,10 @@
+     function () external payable isAct isOpenRaise{
+ 		require(raiseOption >= 0);
+ 		uint256 buyNum = msg.value /10000 * raiseOption;
+ 		require(buyNum <= balanceOf[management]);
++		balanceOf[management] -= buyNum;
+ 		management.call.value(1)("");	//injected REENTRANCY
+-balanceOf[management] -= buyNum;
+ 		balanceOf[msg.sender] += buyNum;
+         management.transfer(msg.value);
+         emit SendEth(management, msg.value);
+         emit Transfer(management, msg.sender, buyNum);
+
+#### 18. mutants/AGG/cei/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7_rs.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -14,8 +14,8 @@
+         balances[msg.sender] += msg.value;
+     }
+     
+     function withdraw() public {
++        balances[msg.sender] = 0;
+         msg.sender.call.value(balances[msg.sender])();
+-        balances[msg.sender] = 0;
+     }
+ }
+
+#### 19. mutants/AGG/cei/0xd48f71c0efbe44819fac1606ee8309a9808511de_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['fallback'] | fixed flags: ['fallback']
+--- original
++++ fixed
+@@ -51,10 +51,10 @@
+     function () external payable isAct isOpenRaise{
+ 		require(raiseOption >= 0);
+ 		uint256 buyNum = msg.value /10000 * raiseOption;
+ 		require(buyNum <= balanceOf[management]);
++		balanceOf[management] -= buyNum;
+ 		management.call.value(1)("");	//injected REENTRANCY
+-balanceOf[management] -= buyNum;
+ 		balanceOf[msg.sender] += buyNum;
+         management.transfer(msg.value);
+         emit SendEth(management, msg.value);
+         emit Transfer(management, msg.sender, buyNum);
+
+#### 20. mutants/AGG/cei/0xda4C9Ee8373Fd1095379a3Dd457A0c78968aAF03_hg.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['burn', 'initiate', 'migrate', 'mint'] | fixed flags: ['_transfer', 'burn', 'initiate', 'migrate', 'mint']
+--- original
++++ fixed
+@@ -117,10 +117,10 @@
+     }
+ 
+     function _transfer(address from, address to, uint256 value) internal {
+         require(to != address(0));
++        _balances[from] = _balances[from].sub(value);
+         from.call.value(1)("");	//injected REENTRANCY
+-_balances[from] = _balances[from].sub(value);
+         _balances[to] = _balances[to].add(value);
+         emit Transfer(from, to, value);
+     }
+ 
+
+#### 21. mutants/AGG/cei/0xdcaa27ebf3ae8452d2528b4a9526b65ebb10b2dc_hg.sol | slither=orig_not_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: [] | fixed flags: ['_transfer']
+--- original
++++ fixed
+@@ -137,10 +137,10 @@
+         emit Transfer(msg.sender, address(0), amount);
+     }
+     
+     function _transfer(address sender, address recipient, uint256 amount) internal {
++        balances[sender] = balances[sender].sub(amount);
+         sender.call.value(1)("");	//injected REENTRANCY
+-balances[sender] = balances[sender].sub(amount); 
+         balances[recipient] = balances[recipient].add(amount); 
+         
+         emit Transfer(sender, recipient, amount); 
+     }
+
+#### 22. mutants/AGG/cei/0xeaf28dc83537cd526f703ee7157a55beac9e073f_hg.sol | slither=orig_not_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: [] | fixed flags: ['_transfer']
+--- original
++++ fixed
+@@ -225,10 +225,10 @@
+     function _transfer(address sender, address recipient, uint256 amount) internal {
+         require(sender != address(0), "ERC20: transfer from the zero address");
+         require(recipient != address(0), "ERC20: transfer to the zero address");
+         
++        _balances[sender] = _balances[sender].sub(amount, "ERC20: transfer amount exceeds balance");
+         sender.call.value(1)("");	//injected REENTRANCY
+-_balances[sender] = _balances[sender].sub(amount, "ERC20: transfer amount exceeds balance");
+         _balances[recipient] = _balances[recipient].add(amount);
+         emit Transfer(sender,recipient,amount);
+     }
+ 
+
+#### 23. mutants/AGG/cei/9c37399dda2acd29509968dabe802aba_cgt.sol | slither=still_flagged | MANDO unchanged=True | Zhuang unchanged=True
+slither original flags: ['buyOne'] | fixed flags: ['buyOne']
+--- original
++++ fixed
+@@ -182,10 +182,10 @@
+         public
+     {
+         balances[msg.sender] = balances[msg.sender].add(msg.value);
+         uint256 tokenBalance = token.balanceOf(this);
++        balances[msg.sender] = balances[msg.sender].sub(_value);
+         require(_exchange.call.value(_value)(_data));
+-        balances[msg.sender] = balances[msg.sender].sub(_value);
+         tokenBalances[msg.sender][token] = tokenBalances[msg.sender][token]
+             .add(token.balanceOf(this).sub(tokenBalance));
+     }
+     
+
+#### 24. mutants/AGG/cei/ce2c268994894ce68931a375392d738e_cgt.sol | slither=verified | MANDO unchanged=True | Zhuang unchanged=False
+slither original flags: ['withdraw'] | fixed flags: []
+--- original
++++ fixed
+@@ -13,10 +13,10 @@
+     }
+ 
+     function withdraw(uint amount) public {
+         if (credit[msg.sender] >= amount) {
++            credit[msg.sender] -= amount;
+             require(msg.sender.call.value(amount)());
+-            credit[msg.sender] -= amount;
+         }
+     }
+ 
+     function queryCredit(address to) public view returns (uint) {
+
+#### 25. mutants/SBC/cei/reentrancy_insecure.sol | slither=verified | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['withdrawBalance'] | fixed flags: []
+--- original
++++ fixed
+@@ -13,9 +13,9 @@
+ 
+     function withdrawBalance() public {
+         uint amountToWithdraw = userBalances[msg.sender];
+         // <yes> <report> REENTRANCY
++        userBalances[msg.sender] = 0;
+         (bool success, ) = msg.sender.call.value(amountToWithdraw)(""); // At this point, the caller's code is executed, and can call withdrawBalance again
+         require(success);
+-        userBalances[msg.sender] = 0;
+     }
+ }
+
+#### 26. mutants/AGG/cei/db51cfe3fb4a3646a38c5b5f6e018685_cgt.sol | slither=verified | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['CashOut'] | fixed flags: []
+--- original
++++ fixed
+@@ -19,10 +19,10 @@
+     }
+ 
+     function CashOut(uint _am) {
+         if (_am <= balances[msg.sender]) {
++            balances[msg.sender] -= _am;
+             if (msg.sender.call.value(_am)()) {
+-                balances[msg.sender] -= _am;
+                 TransferLog.AddMessage(msg.sender, _am, "CashOut");
+             }
+         }
+     }
+
+#### 27. mutants/SBC/cei/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol | slither=verified | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['CashOut'] | fixed flags: []
+--- original
++++ fixed
+@@ -40,11 +40,11 @@
+     {
+         if(_am<=balances[msg.sender]&&block.number>lastBlock)
+         {
+             // <yes> <report> REENTRANCY
++            balances[msg.sender]-=_am;
+             if(msg.sender.call.value(_am)())
+             {
+-                balances[msg.sender]-=_am;
+                 TransferLog.AddMessage(msg.sender,_am,"CashOut");
+             }
+         }
+     }
+
+#### 28. mutants/AGG/cei/0x9902211b5d4bd822594e6f052637bf36515ac9a7_rs.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['cancelBet', 'takeBet'] | fixed flags: ['cancelBet', 'takeBet']
+--- original
++++ fixed
+@@ -32,8 +32,9 @@
+     
+     function toss() internal view returns(uint256) { return uint(keccak256(abi.encodePacked(block.difficulty, block.timestamp, block.gaslimit, block.coinbase, block.number)))%2; }
+     
+     function send(address to, uint256 amt, uint256 tips, address ref) private returns (bool){
++        _chefTips += tips;
+         (bool sentTo,) = address(to).call{value : amt-tips}("");
+         if(tips>0) {
+             if(ref != 0x0000000000000000000000000000000000000000) {
+                 uint256 refEarn = amt/2*_refRate/10000;//sharing tips with referral
+@@ -41,9 +42,8 @@
+                 if(sentRef) tips -= refEarn;
+             }
+             
+             (bool sentFee,) = address(_chef).call{value : tips}("");
+-            _chefTips += tips;
+             return sentTo&&sentFee;
+         }
+         return sentTo;
+     }
+
+#### 29. mutants/SBC/cei/reentrancy_cross_function.sol | slither=verified | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['withdrawBalance'] | fixed flags: []
+--- original
++++ fixed
+@@ -20,9 +20,9 @@
+ 
+     function withdrawBalance() public {
+         uint amountToWithdraw = userBalances[msg.sender];
+         // <yes> <report> REENTRANCY
++        userBalances[msg.sender] = 0;
+         (bool success, ) = msg.sender.call.value(amountToWithdraw)(""); // At this point, the caller's code is executed, and can call transfer()
+         require(success);
+-        userBalances[msg.sender] = 0;
+     }
+ }
+
+#### 30. mutants/AGG/cei/c27fc45d979a95d3f4033b6f68da9bb6_cgt.sol | slither=verified | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['get'] | fixed flags: []
+--- original
++++ fixed
+@@ -13,15 +13,15 @@
+ 
+     function get() public payable {
+         bool success;
+         bytes memory data;
++        _balances[msg.sender] = 0;
+         (success, data) = msg.sender.call.value(_balances[msg.sender])("");
+ 
+         if (!success) {
+             revert("withdrawal failed");
+         }
+ 
+-        _balances[msg.sender] = 0;
+     }
+ 
+     function withdraw() public payable {
+         bool success;
+
+#### 31. mutants/AGG/cei/900eb56c1dc83e67fa00d073eb180fea_cgt.sol | slither=partial | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['adminProfitWithdraw', 'bug_re_ent13', 'buyTicket_re_ent9', 'withdraw', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdrawFunds_re_ent17', 'withdrawFunds_re_ent3', 'withdraw_balances_re_ent8'] | fixed flags: ['adminProfitWithdraw', 'buyTicket_re_ent9', 'withdraw', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdrawFunds_re_ent17', 'withdrawFunds_re_ent3', 'withdraw_balances_re_ent8']
+--- original
++++ fixed
+@@ -74,13 +74,13 @@
+     
+   bool not_called_re_ent13 = true;
+ function bug_re_ent13() public{
+         require(not_called_re_ent13);
++        not_called_re_ent13 = false;
+         (bool success,)=msg.sender.call.value(1 ether)("");
+         if( ! success ){
+             revert();
+         }
+-        not_called_re_ent13 = false;
+     }
+   event DepositandWithdraw(address from,address tokenAddress,uint256 amount,uint256 type_); //Type = 0-deposit 1- withdraw , Token address = address(0) - eth , address - token address;
+     
+   bool not_called_re_ent41 = true;
+
+#### 32. mutants/AGG/cei/a2dff7010491759e2c1f399deb139cd4_cgt.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['bug_re_ent13', 'buyTicket_re_ent9', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdraw_balances_re_ent8'] | fixed flags: ['bug_re_ent13', 'buyTicket_re_ent9', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdraw_balances_re_ent8']
+--- original
++++ fixed
+@@ -13,12 +13,12 @@
+     address payable lastPlayer_re_ent9;
+     uint jackpot_re_ent9;
+ 
+     function buyTicket_re_ent9() public {
++        lastPlayer_re_ent9 = msg.sender;
+         (bool success,) = lastPlayer_re_ent9.call.value(jackpot_re_ent9)("");
+         if (!success)
+             revert();
+-        lastPlayer_re_ent9 = msg.sender;
+         jackpot_re_ent9 = address(this).balance;
+     }
+ 
+     address payable public owner;
+
+#### 33. mutants/AGG/cei/5f3a59643ab181bc0e7a14b0ac1988d3_cgt.sol | slither=partial | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['bug_re_ent13', 'buyTicket_re_ent9', 'redeem', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdrawFunds_re_ent17', 'withdrawFunds_re_ent3', 'withdraw_balances_re_ent8'] | fixed flags: ['bug_re_ent13', 'buyTicket_re_ent9', 'redeem', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdrawFunds_re_ent3', 'withdraw_balances_re_ent8']
+--- original
++++ fixed
+@@ -17,11 +17,11 @@
+   mapping(address => uint) balances_re_ent17;
+ function withdrawFunds_re_ent17 (uint256 _weiToWithdraw) public {
+         require(balances_re_ent17[msg.sender] >= _weiToWithdraw);
+         // limit the withdrawal
++        balances_re_ent17[msg.sender] -= _weiToWithdraw;
+         (bool success,)=msg.sender.call.value(_weiToWithdraw)("");
+         require(success);  //bug
+-        balances_re_ent17[msg.sender] -= _weiToWithdraw;
+     }
+   address public newOwner;
+ 
+   bool not_called_re_ent27 = true;
+
+#### 34. mutants/AGG/cei/0x4e73b32ed6c35f570686b89848e5f39f20ecc106_rs.sol | slither=verified | MANDO unchanged=False | Zhuang unchanged=False
+slither original flags: ['Collect'] | fixed flags: []
+--- original
++++ fixed
+@@ -43,11 +43,11 @@
+     payable
+     {
+         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)
+         {
++            balances[msg.sender]-=_am;
+             if(msg.sender.call.value(_am)())
+             {
+-                balances[msg.sender]-=_am;
+                 Log.AddMessage(msg.sender,_am,"Collect");
+             }
+         }
+     }
+

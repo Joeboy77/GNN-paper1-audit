@@ -1,0 +1,12 @@
+== Slither status of compile-valid fixes (by dataset and type) ==
+AGG  cei       {'verified': 35, 'partial': 23, 'still_flagged': 18, 'orig_not_flagged': 4, 'slither_error': 2}
+AGG  guardNR   {'still_flagged': 93, 'orig_not_flagged': 4, 'slither_error': 1}
+AGG  guardNoR  {'still_flagged': 93, 'orig_not_flagged': 4, 'slither_error': 1}
+SBC  cei       {'verified': 18, 'slither_error': 2}
+SBC  guardNR   {'still_flagged': 26, 'slither_error': 2}
+SBC  guardNoR  {'still_flagged': 26, 'slither_error': 2}
+
+== RQ3 re-scored on Slither-VERIFIED fixes only ==
+cei       verified= 53 | MANDO unchanged 11/53 | Zhuang unchanged 5/52
+guardNR   verified=  0 | MANDO unchanged 0/0 | Zhuang unchanged 0/0
+guardNoR  verified=  0 | MANDO unchanged 0/0 | Zhuang unchanged 0/0

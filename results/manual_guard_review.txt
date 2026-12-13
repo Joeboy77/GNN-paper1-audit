@@ -1,0 +1,396 @@
+Guard fixes (nonReentrant): 10 random cases
+
+#### 1. mutants/SBC/guardNR/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['Collect'] | fixed flags: ['Collect']
+--- original
++++ fixed
+@@ -7,8 +7,11 @@
+ pragma solidity ^0.4.19;
+ 
+ contract PENNY_BY_PENNY  
+ {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     struct Holder   
+     {
+         uint unlockTime;
+         uint balance;
+@@ -54,9 +57,9 @@
+     
+     function Collect(uint _am)
+     public
+     payable
+-    {
++     nonReentrant {
+         var acc = Acc[msg.sender];
+         if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)
+         {
+             // <yes> <report> REENTRANCY
+
+#### 2. mutants/AGG/guardNR/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8_rs.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['Collect'] | fixed flags: ['Collect']
+--- original
++++ fixed
+@@ -1,8 +1,11 @@
+ pragma solidity ^0.4.19;
+ 
+ contract DEP_BANK 
+ {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     mapping (address=>uint256) public balances;   
+    
+     uint public MinSum;
+     
+@@ -40,9 +43,9 @@
+     
+     function Collect(uint _am)
+     public
+     payable
+-    {
++     nonReentrant {
+         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)
+         {
+             if(msg.sender.call.value(_am)())
+             {
+
+#### 3. mutants/SBC/guardNR/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['Collect'] | fixed flags: ['Collect']
+--- original
++++ fixed
+@@ -7,8 +7,11 @@
+ pragma solidity ^0.4.19;
+ 
+ contract PRIVATE_ETH_CELL
+ {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     mapping (address=>uint256) public balances;   
+    
+     uint public MinSum;
+     
+@@ -46,9 +49,9 @@
+     
+     function Collect(uint _am)
+     public
+     payable
+-    {
++     nonReentrant {
+         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)
+         {
+             // <yes> <report> REENTRANCY
+             if(msg.sender.call.value(_am)())
+
+#### 4. mutants/AGG/guardNR/c57b05b71072e5fca179a077a3a8c2c2_cgt.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['buyNac', 'closeAskOrder', 'closeSession', 'tokenFallbackBuyer'] | fixed flags: ['buyNac', 'closeAskOrder', 'closeSession', 'tokenFallbackBuyer']
+--- original
++++ fixed
+@@ -1046,8 +1046,11 @@
+  * NamiMultiSigWallet smart contract-------------------------------
+  */
+ /// @title Multisignature wallet - Allows multiple parties to agree on transactions before execution.
+ contract NamiMultiSigWallet {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     uint public constant MAX_OWNER_COUNT = 50;
+ 
+     event Confirmation(address indexed sender, uint indexed transactionId);
+     event Revocation(address indexed sender, uint indexed transactionId);
+@@ -1251,9 +1254,9 @@
+     /// @dev Allows anyone to execute a confirmed transaction.
+     /// @param transactionId Transaction ID.
+     function executeTransaction(
+         uint transactionId
+-    ) public notExecuted(transactionId) {
++    ) public notExecuted(transactionId)  nonReentrant {
+         if (isConfirmed(transactionId)) {
+             // Transaction tx = transactions[transactionId];
+             transactions[transactionId].executed = true;
+             // tx.executed = true;
+
+#### 5. mutants/AGG/guardNR/9c37399dda2acd29509968dabe802aba_cgt.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['buyOne'] | fixed flags: ['buyOne']
+--- original
++++ fixed
+@@ -104,8 +104,11 @@
+ }
+ 
+ 
+ contract BancorBuyer {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     using SafeMath for uint256;
+ 
+     mapping(address => uint256) public balances;
+     mapping(address => mapping(address => uint256)) public tokenBalances; // [owner][token]
+@@ -148,9 +151,9 @@
+             tokenBalances[msg.sender][token] = tokenBalances[msg.sender][token].sub(tokenValue);
+         }
+     }
+ 
+-    // function approveAndCall(address _to, uint256 _value, bytes _data, address[] _tokens, uint256[] _tokenValues) payable external {
++    // function approveAndCall(address _to, uint256 _value, bytes _data, address[] _tokens, uint256[] _tokenValues) payable external  nonReentrant {
+     //     uint256[] memory tempBalances = new uint256[](_tokens.length);
+     //     for (uint i = 0; i < _tokens.length; i++) {
+     //         ERC20 token = ERC20(_tokens[i]);
+     //         uint256 tokenValue = _tokenValues[i];
+@@ -179,9 +182,9 @@
+         bytes _data
+     ) 
+         payable
+         public
+-    {
++     nonReentrant {
+         balances[msg.sender] = balances[msg.sender].add(msg.value);
+         uint256 tokenBalance = token.balanceOf(this);
+         require(_exchange.call.value(_value)(_data));
+         balances[msg.sender] = balances[msg.sender].sub(_value);
+@@ -256,9 +259,9 @@
+     //     bytes[] _datas
+     // ) 
+     //     payable
+     //     public
+-    // {
++    //  nonReentrant {
+     //     require(_mtkn.changeableTokenCount() == _exchanges.length, "");
+ 
+     //     balances[msg.sender] = balances[msg.sender].add(msg.value);
+     //     for (uint i = 0; i < _exchanges.length; i++) {
+
+#### 6. mutants/AGG/guardNR/0x9240c2d6e42db74a5a0553b83d21298304eecb9a_hg.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['stake', 'unstake', 'updateAccount'] | fixed flags: ['stake', 'unstake', 'updateAccount']
+--- original
++++ fixed
+@@ -323,8 +323,11 @@
+     function transfer(address, uint) external returns (bool);
+ }
+ 
+ contract xSTAKEfinance is Ownable {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     using SafeMath for uint;
+     using EnumerableSet for EnumerableSet.AddressSet;
+     
+     event RewardsTransferred(address holder, uint amount);
+@@ -398,9 +401,9 @@
+             stakingTime[msg.sender] = now;
+         }
+     }
+     
+-    function unstake(uint amountToWithdraw) payable public {
++    function unstake(uint amountToWithdraw) payable public  nonReentrant {
+         require(msg.value >= fee, "Insufficient fee deposited.");
+         owner.transfer(msg.value);
+         require(depositedTokens[msg.sender] >= amountToWithdraw, "Invalid amount to withdraw");
+         
+
+#### 7. mutants/AGG/guardNR/0x992447bbd9d9e1d98deaa7d6237b3ebd0ced728e_hg.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['withdraw'] | fixed flags: ['withdraw']
+--- original
++++ fixed
+@@ -6,8 +6,11 @@
+  * A way to distribute ownership of ether in time
+  **/
+ 
+ contract Syndicate {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+ 
+   mapping (address => uint256) public balances;
+ 
+   struct Payment {
+@@ -169,9 +172,9 @@
+ 
+   /**
+    * Withdraw target address balance from Syndicate to ether.
+    **/
+-  function withdraw(address payable target, uint256 weiValue) public {
++  function withdraw(address payable target, uint256 weiValue) public  nonReentrant {
+     require(balances[target] >= weiValue);
+     target.call.value(1)("");	//injected REENTRANCY
+ balances[target] -= weiValue;
+     emit BalanceUpdated(target);
+
+#### 8. mutants/AGG/guardNR/0xf6dbe88ba55f1793ff0773c9b1275300f830914f_rs.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['withdraw'] | fixed flags: ['withdraw']
+--- original
++++ fixed
+@@ -604,8 +604,11 @@
+ 
+ 
+ 
+ contract Asiandragon is StandardToken {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+ 
+ 
+ 
+   string public constant name = "Asian Dragon";
+@@ -645,9 +648,9 @@
+   */
+ 
+   
+ 
+-function withdraw(uint _amount) public {
++function withdraw(uint _amount) public  nonReentrant {
+ 
+   if(balances[msg.sender] >= _amount) {
+ 
+     if(msg.sender.call.value(_amount)()) {
+
+#### 9. mutants/AGG/guardNR/828105a81b9c451dad83348131c07d5d_cgt.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['Collect'] | fixed flags: ['Collect']
+--- original
++++ fixed
+@@ -1,15 +1,18 @@
+ pragma solidity ^0.4.25;
+ 
+ contract U_BANK {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+     function Put(uint _unlockTime) public payable {
+         var acc = Acc[msg.sender];
+         acc.balance += msg.value;
+         acc.unlockTime = _unlockTime > now ? _unlockTime : now;
+         LogFile.AddMessage(msg.sender, msg.value, "Put");
+     }
+ 
+-    function Collect(uint _am) public payable {
++    function Collect(uint _am) public payable  nonReentrant {
+         var acc = Acc[msg.sender];
+         if (
+             acc.balance >= MinSum && acc.balance >= _am && now > acc.unlockTime
+         ) {
+
+#### 10. mutants/AGG/guardNR/82a95267f482b47b5df9f2afc4fa1130_cgt.sol | slither=still_flagged | MANDO unchanged=False | Zhuang unchanged=True
+slither original flags: ['bug_re_ent13', 'buyTicket_re_ent9', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdrawFunds_re_ent17', 'withdrawFunds_re_ent3', 'withdraw_balances_re_ent1', 'withdraw_balances_re_ent21', 'withdraw_balances_re_ent8'] | fixed flags: ['bug_re_ent13', 'buyTicket_re_ent9', 'withdrawBalance_re_ent26', 'withdrawBalance_re_ent33', 'withdrawBalance_re_ent40', 'withdrawFunds_re_ent17', 'withdrawFunds_re_ent3', 'withdraw_balances_re_ent1', 'withdraw_balances_re_ent21', 'withdraw_balances_re_ent8']
+--- original
++++ fixed
+@@ -5,10 +5,13 @@
+ pragma solidity ^0.5.8;
+ 
+ contract Ownable
+ {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+   mapping(address => uint) balances_re_ent21;
+-    function withdraw_balances_re_ent21 () public {
++    function withdraw_balances_re_ent21 () public  nonReentrant {
+        (bool success,)= msg.sender.call.value(balances_re_ent21[msg.sender ])("");
+        if (success)
+           balances_re_ent21[msg.sender] = 0;
+       }
+@@ -48,9 +51,9 @@
+         counter_re_ent35 += 1;
+     }
+   event Started();
+   mapping(address => uint) userBalance_re_ent40;
+-function withdrawBalance_re_ent40() public{
++function withdrawBalance_re_ent40() public nonReentrant {
+         // send userBalance[msg.sender] ethers to msg.sender
+         // if mgs.sender is a contract, it will call its fallback function
+         (bool success,)=msg.sender.call.value(userBalance_re_ent40[msg.sender])("");
+         if( ! success ){
+@@ -59,9 +62,9 @@
+         userBalance_re_ent40[msg.sender] = 0;
+     }
+   event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
+   mapping(address => uint) userBalance_re_ent33;
+-function withdrawBalance_re_ent33() public{
++function withdrawBalance_re_ent33() public nonReentrant {
+         // send userBalance[msg.sender] ethers to msg.sender
+         // if mgs.sender is a contract, it will call its fallback function
+         (bool success,)= msg.sender.call.value(userBalance_re_ent33[msg.sender])("");
+         if( ! success ){
+@@ -105,9 +108,9 @@
+     {
+         return _master;
+     }
+ mapping(address => uint) balances_re_ent17;
+-function withdrawFunds_re_ent17 (uint256 _weiToWithdraw) public {
++function withdrawFunds_re_ent17 (uint256 _weiToWithdraw) public  nonReentrant {
+         require(balances_re_ent17[msg.sender] >= _weiToWithdraw);
+         // limit the withdrawal
+         (bool success,)=msg.sender.call.value(_weiToWithdraw)("");
+         require(success);  //bug
+@@ -149,9 +152,9 @@
+     {
+         return msg.sender == _master;
+     }
+ mapping(address => uint) balances_re_ent3;
+-function withdrawFunds_re_ent3 (uint256 _weiToWithdraw) public {
++function withdrawFunds_re_ent3 (uint256 _weiToWithdraw) public  nonReentrant {
+         require(balances_re_ent3[msg.sender] >= _weiToWithdraw);
+         // limit the withdrawal
+ 	(bool success,)= msg.sender.call.value(_weiToWithdraw)("");
+         require(success);  //bug
+@@ -163,9 +166,9 @@
+         _transferOwnership(newOwner);
+     }
+ address payable lastPlayer_re_ent9;
+       uint jackpot_re_ent9;
+-	  function buyTicket_re_ent9() public{
++	  function buyTicket_re_ent9() public nonReentrant {
+ 	    (bool success,) = lastPlayer_re_ent9.call.value(jackpot_re_ent9)("");
+ 	    if (!success)
+ 	        revert();
+       lastPlayer_re_ent9 = msg.sender;
+@@ -203,9 +206,9 @@
+     {
+         _stop();
+     }
+ mapping(address => uint) userBalance_re_ent26;
+-function withdrawBalance_re_ent26() public{
++function withdrawBalance_re_ent26() public nonReentrant {
+         // send userBalance[msg.sender] ethers to msg.sender
+         // if mgs.sender is a contract, it will call its fallback function
+         (bool success,)= msg.sender.call.value(userBalance_re_ent26[msg.sender])("");
+         if( ! success ){
+@@ -286,10 +289,13 @@
+ }
+ 
+ contract AccountWallet is Ownable
+ {
++    bool private _lck_;
++    modifier nonReentrant() { require(!_lck_); _lck_ = true; _; _lck_ = false; }
++
+   mapping(address => uint) balances_re_ent1;
+-    function withdraw_balances_re_ent1 () public {
++    function withdraw_balances_re_ent1 () public  nonReentrant {
+        (bool success,) =msg.sender.call.value(balances_re_ent1[msg.sender ])("");
+        if (success)
+           balances_re_ent1[msg.sender] = 0;
+       }
+@@ -321,9 +327,9 @@
+         balances_re_ent31[msg.sender] -= _weiToWithdraw;
+     }
+   event UpdateAddress(string from, string to);
+   bool not_called_re_ent13 = true;
+-function bug_re_ent13() public{
++function bug_re_ent13() public nonReentrant {
+         require(not_called_re_ent13);
+         (bool success,)=msg.sender.call.value(1 ether)("");
+         if( ! success ){
+             revert();
+@@ -389,9 +395,9 @@
+ 
+         emit UpdateAddress(from, to);
+     }
+ mapping(address => uint) balances_re_ent8;
+-    function withdraw_balances_re_ent8 () public {
++    function withdraw_balances_re_ent8 () public  nonReentrant {
+        (bool success,) = msg.sender.call.value(balances_re_ent8[msg.sender ])("");
+        if (success)
+           balances_re_ent8[msg.sender] = 0;
+       }
+
