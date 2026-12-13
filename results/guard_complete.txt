@@ -1,0 +1,6 @@
+guardNR   {'complete': 99, 'incomplete': 20} | on COMPLETE guards: Zhuang unchanged 97/97, MANDO unchanged 0/99
+guardNoR  {'complete': 99, 'incomplete': 20} | on COMPLETE guards: Zhuang unchanged 43/97, MANDO unchanged 0/99
+
+AGG reentrant 120 files,  20 contain '//injected REENTRANCY'
+AGG safe      312 files,   1 contain '//injected REENTRANCY'
+AGG reentrant files containing call.value(1)(""): 20
