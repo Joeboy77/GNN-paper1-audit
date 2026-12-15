@@ -1,0 +1,8 @@
+conflicting validation records: 192 | distinct inputs involved: 6
+training inputs that are already label-mixed inside the training set: 6 of 138
+conflicts where the same contract appears in train with the other label: 192
+  input: 1 edges | train labels {'1': 224, '0': 24} | valid labels {'1': 64} | contracts e.g. ['14945.sol', '2189.sol', '23088.sol', '2387.sol']
+  input: 3 edges | train labels {'1': 248, '0': 16} | valid labels {'1': 52, '0': 8} | contracts e.g. ['11719.sol', '22074.sol', '22247.sol', '24007.sol']
+  input: 3 edges | train labels {'1': 124, '0': 8} | valid labels {'1': 20, '0': 4} | contracts e.g. ['3054.sol', '35649.sol']
+  input: 3 edges | train labels {'0': 40, '1': 32} | valid labels {'0': 20, '1': 4} | contracts e.g. ['31912.sol', 'simple_dao.sol']
+  input: 1 edges | train labels {'1': 56, '0': 12} | valid labels {'1': 16} | contracts e.g. ['14353.sol', '1879.sol', 'Reentrance_exploit.sol']

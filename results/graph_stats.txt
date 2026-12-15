@@ -1,0 +1,31 @@
+dataset label  n | Zhuang graphs: median nodes/edges | MANDO graphs: median nodes/edges
+AGG  ree    120 |  99 graphs  5 / 3 | 120 graphs  112 / 106
+AGG  safe   312 |  15 graphs  5 / 2 | 307 graphs  90 / 71
+RSD  ree     71 |   0 graphs  - / - |   0 graphs  - / -
+RSD  safe    72 |   0 graphs  - / - |   0 graphs  - / -
+
+MANDO node types used across AGG (type -> count):
+  EXPRESSION                   25644
+  ENTRY_POINT                  10851
+  CONTRACT_FUNCTION            8980
+  RETURN                       5550
+  FUNCTION_NAME                5073
+  NEW VARIABLE                 4123
+  IF                           3007
+  END_IF                       2626
+  OTHER_ENTRYPOINT             1132
+  _                            731
+  BEGIN_LOOP                   320
+  END_LOOP                     320
+  IF_LOOP                      320
+  INLINE ASM                   132
+  FALLBACK_FUNCTION            128
+  THROW                        116
+  BREAK                        16
+  CONTINUE                     1
+MANDO edge types:
+  next                         50720
+  internal_call                3329
+  if_true                      3327
+  if_false                     3327
+  external_call                1565

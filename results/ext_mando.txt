@@ -1,0 +1,5 @@
+inh       slither vuln=1 fixed=1 | MANDO changed
+cross     slither vuln=1 fixed=0 | MANDO IDENTICAL
+multi     slither vuln=1 fixed=0 | MANDO IDENTICAL
+internal  slither vuln=1 fixed=0 | MANDO IDENTICAL
+nested    slither vuln=1 fixed=0 | MANDO IDENTICAL

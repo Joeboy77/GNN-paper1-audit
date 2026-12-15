@@ -1,0 +1,5 @@
+inh       vuln 5 nodes/3 edges    fixed 5 nodes/3 edges    identical=True
+cross     vuln 5 nodes/3 edges    fixed 5 nodes/2 edges    identical=False
+multi     vuln 9 nodes/5 edges    fixed 9 nodes/4 edges    identical=False
+internal  vuln 3 nodes/2 edges    fixed 3 nodes/2 edges    identical=True
+nested    vuln 5 nodes/3 edges    fixed 6 nodes/2 edges    identical=False
