@@ -1,0 +1,15 @@
+== Controlled contracts: (callValueInvocation, balanceDeduction, enoughBalance) ==
+old_vuln                 CGE (1, 1, 1)      AME (1, 1, 1)
+old_guard_noReentrancy   CGE (1, 1, 1)      AME (1, 1, 1)
+old_guard_nonReentrant   CGE (1, 1, 1)      AME (1, 1, 1)
+old_fixed_cei            CGE (1, 0, 0)      AME (1, 0, 0)
+old_nocall               CGE (0, 0, 0)      AME (0, 0, 0)
+new_vuln                 CGE (0, 0, 0)      AME (0, 0, 0)
+v06_function             CGE (1, 1, 0)      AME (1, 1, 0)
+v06_fallback             CGE (0, 0, 0)      AME (0, 0, 0)
+v06_receive              CGE (0, 0, 0)      AME (0, 0, 0)
+
+== Generated fixes: does the FULL CGE/AME input (graph + patterns) stay the same? ==
+guardNR (complete)   n= 97 | graph unchanged  97 | patterns unchanged  97 | FULL input unchanged  97 | CGE==AME patterns  97
+guardNoR (complete)  n= 97 | graph unchanged  43 | patterns unchanged  97 | FULL input unchanged  43 | CGE==AME patterns  97
+cei (verified)       n= 52 | graph unchanged   5 | patterns unchanged   4 | FULL input unchanged   2 | CGE==AME patterns  52
