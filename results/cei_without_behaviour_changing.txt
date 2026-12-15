@@ -1,0 +1,2 @@
+all verified                       MANDO 11/53 | Zhuang graph 5/52 | CGE/AME full input 2/52
+without the 3 behaviour-changing   MANDO 8/50 | Zhuang graph 4/49 | CGE/AME full input 2/49
