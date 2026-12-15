@@ -1,0 +1,11 @@
+{
+  "title": "Artefact for: Do Graphs Tell the Truth? Auditing Graph Fidelity in GNN-Based Smart Contract Vulnerability Detectors",
+  "upload_type": "software",
+  "description": "Scripts, Docker environments, controlled contracts, generated fixes with validation results, extracted graphs and the numbered findings log for the graph fidelity audit of five GNN-based smart contract reentrancy detectors.",
+  "creators": [
+    {"name": "Adu-Manu, Kofi Sarpong", "affiliation": "Department of Computer Science, University of Ghana"},
+    {"name": "Acheampong, Joseph", "affiliation": "Department of Computer Science, University of Ghana"}
+  ],
+  "license": "MIT",
+  "keywords": ["smart contracts", "graph neural networks", "vulnerability detection", "reentrancy", "empirical study"]
+}
