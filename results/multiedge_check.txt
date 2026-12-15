@@ -1,0 +1,3 @@
+pairs previously reported IDENTICAL by MANDO: 30
+merged graph class: {'MultiDiGraph'} | pairs where a graph has parallel edges: 0
+still IDENTICAL with all parallel edges kept: 30 / 30
