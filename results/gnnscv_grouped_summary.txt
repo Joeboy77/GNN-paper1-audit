@@ -1,0 +1,5 @@
+validation epochs parsed: 250
+best validation accuracy: 0.7595 (F1 0.304) at epoch 60
+best validation F1:       0.311 (accuracy 0.7532) at epoch 86
+last epoch:               accuracy 0.6576, F1 0.235
+always 'clean' on this split: accuracy 0.8758, F1 0.000
