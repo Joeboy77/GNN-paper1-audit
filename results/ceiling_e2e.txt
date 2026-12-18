@@ -1,0 +1,23 @@
+
+===== AGG: 432 contracts, labels {1: 120, 0: 312} =====
+  Zhuang family
+    usable 417/432 (96.5%); excluded 15 -> labels {1: 10, 0: 5}
+    conditional ceiling     = 404/417 = 0.969
+    end-to-end (best fixed) = 414/432 = 0.958
+    end-to-end (strict)     = 404/432 = 0.935
+  MANDO path-fixed
+    usable 427/432 (98.8%); excluded 5 -> labels {0: 5}
+    conditional ceiling     = 427/427 = 1.000
+    end-to-end (best fixed) = 432/432 = 1.000
+    end-to-end (strict)     = 427/432 = 0.988
+
+===== RSD: 143 contracts, labels {1: 71, 0: 72} =====
+  Zhuang family
+    usable 143/143 (100.0%); excluded 0 -> labels {}
+    conditional ceiling     = 72/143 = 0.503
+    end-to-end (best fixed) = 72/143 = 0.503
+    end-to-end (strict)     = 72/143 = 0.503
+  MANDO path-fixed
+    usable 0/143 (0.0%); excluded 143 -> labels {1: 71, 0: 72}
+    end-to-end (best fixed) = 72/143 = 0.503
+    end-to-end (strict)     = 0/143 = 0.000
