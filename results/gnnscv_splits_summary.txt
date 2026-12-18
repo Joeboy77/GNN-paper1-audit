@@ -1,0 +1,33 @@
+single split in paper: best F1 0.311 (epoch 86), last F1 0.235, last MCC 0.080
+
+== mode a (grouped by contract): 10 finished splits
+  a0: best F1 0.727 @ep106 | last: acc 0.904 F1 0.713 MCC 0.666 | always-clean acc 0.855
+  a1: best F1 0.711 @ep67 | last: acc 0.754 F1 0.671 MCC 0.482 | always-clean acc 0.595
+  a2: best F1 0.701 @ep201 | last: acc 0.771 F1 0.676 MCC 0.499 | always-clean acc 0.640
+  a3: best F1 0.708 @ep146 | last: acc 0.718 F1 0.684 MCC 0.430 | always-clean acc 0.546
+  a4: best F1 0.695 @ep191 | last: acc 0.776 F1 0.667 MCC 0.502 | always-clean acc 0.645
+  a5: best F1 0.764 @ep214 | last: acc 0.869 F1 0.726 MCC 0.664 | always-clean acc 0.806
+  a6: best F1 0.821 @ep162 | last: acc 0.886 F1 0.786 MCC 0.721 | always-clean acc 0.768
+  a7: best F1 0.686 @ep204 | last: acc 0.651 F1 0.645 MCC 0.333 | always-clean acc 0.585
+  a8: best F1 0.684 @ep32 | last: acc 0.663 F1 0.634 MCC 0.351 | always-clean acc 0.614
+  a9: best F1 0.852 @ep243 | last: acc 0.886 F1 0.755 MCC 0.684 | always-clean acc 0.751
+  best epoch: f1 0.735 ± 0.059 [95% CI 0.693, 0.777] | mcc 0.590 ± 0.139 [95% CI 0.491, 0.690]
+             vul P/R 0.699/0.787 | safe P/R 0.873/0.824
+  last epoch: f1 0.696 ± 0.049 [95% CI 0.661, 0.730] | mcc 0.533 ± 0.142 [95% CI 0.432, 0.635]
+             vul P/R 0.668/0.743 | safe P/R 0.851/0.807
+
+== mode b (grouped by contract + identical inputs): 10 finished splits
+  b0: best F1 0.649 @ep224 | last: acc 0.749 F1 0.590 MCC 0.412 | always-clean acc 0.672
+  b1: best F1 0.732 @ep88 | last: acc 0.712 F1 0.670 MCC 0.437 | always-clean acc 0.626
+  b2: best F1 0.667 @ep30 | last: acc 0.771 F1 0.630 MCC 0.466 | always-clean acc 0.710
+  b3: best F1 0.703 @ep103 | last: acc 0.555 F1 0.494 MCC 0.098 | always-clean acc 0.570
+  b4: best F1 0.401 @ep1 | last: acc 0.647 F1 0.331 MCC 0.092 | always-clean acc 0.727
+  b5: best F1 0.783 @ep105 | last: acc 0.695 F1 0.654 MCC 0.382 | always-clean acc 0.563
+  b6: best F1 0.538 @ep51 | last: acc 0.624 F1 0.405 MCC 0.133 | always-clean acc 0.659
+  b7: best F1 0.621 @ep125 | last: acc 0.728 F1 0.611 MCC 0.414 | always-clean acc 0.693
+  b8: best F1 0.762 @ep191 | last: acc 0.845 F1 0.624 MCC 0.566 | always-clean acc 0.740
+  b9: best F1 0.628 @ep221 | last: acc 0.790 F1 0.627 MCC 0.481 | always-clean acc 0.723
+  best epoch: f1 0.649 ± 0.113 [95% CI 0.567, 0.730] | mcc 0.456 ± 0.190 [95% CI 0.320, 0.591]
+             vul P/R 0.626/0.709 | safe P/R 0.839/0.739
+  last epoch: f1 0.564 ± 0.115 [95% CI 0.481, 0.646] | mcc 0.348 ± 0.174 [95% CI 0.224, 0.472]
+             vul P/R 0.574/0.569 | safe P/R 0.783/0.773
