@@ -1,0 +1,25 @@
+6200 records, 185 contracts, 2030 vulnerable records
+
+== mode a: 185 groups; largest group = 719 records (11.6%)
+  split a0: train 4956 rec / valid 1244 rec, 20 contracts, 180 vulnerable (14.5%), valid inputs seen in train 20.3%
+  split a1: train 4946 rec / valid 1254 rec, 56 contracts, 508 vulnerable (40.5%), valid inputs seen in train 46.3%
+  split a2: train 4867 rec / valid 1333 rec, 39 contracts, 480 vulnerable (36.0%), valid inputs seen in train 62.2%
+  split a3: train 4931 rec / valid 1269 rec, 51 contracts, 576 vulnerable (45.4%), valid inputs seen in train 44.4%
+  split a4: train 4916 rec / valid 1284 rec, 50 contracts, 456 vulnerable (35.5%), valid inputs seen in train 34.6%
+  split a5: train 4653 rec / valid 1547 rec, 40 contracts, 300 vulnerable (19.4%), valid inputs seen in train 16.3%
+  split a6: train 4905 rec / valid 1295 rec, 23 contracts, 300 vulnerable (23.2%), valid inputs seen in train 25.0%
+  split a7: train 4928 rec / valid 1272 rec, 39 contracts, 528 vulnerable (41.5%), valid inputs seen in train 36.8%
+  split a8: train 4955 rec / valid 1245 rec, 53 contracts, 480 vulnerable (38.6%), valid inputs seen in train 31.8%
+  split a9: train 4752 rec / valid 1448 rec, 28 contracts, 360 vulnerable (24.9%), valid inputs seen in train 28.2%
+
+== mode b: 133 groups; largest group = 719 records (11.6%)
+  split b0: train 4883 rec / valid 1317 rec, 49 contracts, 432 vulnerable (32.8%), valid inputs seen in train 0.0%
+  split b1: train 4955 rec / valid 1245 rec, 45 contracts, 466 vulnerable (37.4%), valid inputs seen in train 0.0%
+  split b2: train 4952 rec / valid 1248 rec, 39 contracts, 362 vulnerable (29.0%), valid inputs seen in train 0.0%
+  split b3: train 4768 rec / valid 1432 rec, 48 contracts, 616 vulnerable (43.0%), valid inputs seen in train 0.0%
+  split b4: train 4927 rec / valid 1273 rec, 45 contracts, 348 vulnerable (27.3%), valid inputs seen in train 0.0%
+  split b5: train 4900 rec / valid 1300 rec, 50 contracts, 568 vulnerable (43.7%), valid inputs seen in train 0.0%
+  split b6: train 4927 rec / valid 1273 rec, 38 contracts, 434 vulnerable (34.1%), valid inputs seen in train 0.0%
+  split b7: train 4911 rec / valid 1289 rec, 38 contracts, 396 vulnerable (30.7%), valid inputs seen in train 0.0%
+  split b8: train 4383 rec / valid 1817 rec, 47 contracts, 472 vulnerable (26.0%), valid inputs seen in train 0.0%
+  split b9: train 4945 rec / valid 1255 rec, 43 contracts, 348 vulnerable (27.7%), valid inputs seen in train 0.0%
