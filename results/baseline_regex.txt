@@ -1,0 +1,18 @@
+
+== SBC: 143 contracts, 31 reentrant
+  has .call.value (old syntax)       acc 0.741  prec 0.453  rec 0.935  F1 0.611  MCC 0.516
+  has value-call (old or new)        acc 0.741  prec 0.453  rec 0.935  F1 0.611  MCC 0.516
+  has any external call/send/xfer    acc 0.371  prec 0.252  rec 0.968  F1 0.400  MCC 0.191
+  always 'reentrant'                 acc 0.217  prec 0.217  rec 1.000  F1 0.356  MCC 0.000
+
+== AGG: 432 contracts, 120 reentrant
+  has .call.value (old syntax)       acc 0.931  prec 0.852  rec 0.908  F1 0.879  MCC 0.831
+  has value-call (old or new)        acc 0.938  prec 0.855  rec 0.933  F1 0.892  MCC 0.850
+  has any external call/send/xfer    acc 0.852  prec 0.656  rec 0.983  F1 0.787  MCC 0.713
+  always 'reentrant'                 acc 0.278  prec 0.278  rec 1.000  F1 0.435  MCC 0.000
+
+== RSD: 143 contracts, 71 reentrant
+  has .call.value (old syntax)       acc 0.503  prec 0.000  rec 0.000  F1 0.000  MCC 0.000
+  has value-call (old or new)        acc 0.545  prec 0.533  rec 0.690  F1 0.601  MCC 0.097
+  has any external call/send/xfer    acc 0.552  prec 0.527  rec 0.972  F1 0.683  MCC 0.200
+  always 'reentrant'                 acc 0.497  prec 0.497  rec 1.000  F1 0.664  MCC 0.000

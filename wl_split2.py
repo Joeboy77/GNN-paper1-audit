@@ -49,8 +49,8 @@ def run(name, idx, folder):
             sc.append((matthews_corrcoef(yt, yp), f1_score(yt, yp), recall_score(yt, yp), recall_score(1 - yt, 1 - yp)))
         a = np.array(sc); m = a.mean(0); sd = a.std(0, ddof=1); ci = 2.262 * sd / np.sqrt(len(a))
         out.append((name, mn, a))
-        print("%-22s %-10s n=%3d  MCC %.3f+-%.3f [95%% CI %.3f-%.3f]  F1 %.3f+-%.3f  recall(reentrant) %.3f  recall(safe) %.3f" % (
-            name, mn, len(idx), m[0], sd[0], m[0] - ci[0], m[0] + ci[0], m[1], sd[1], m[2], m[3]))
+        print("%-22s %-10s n=%3d  MCC %.3f+-%.3f [95%% CI %.3f-%.3f]  F1 %.3f+-%.3f  recall(reentrant) %.3f+-%.3f  recall(safe) %.3f+-%.3f" % (
+            name, mn, len(idx), m[0], sd[0], m[0] - ci[0], m[0] + ci[0], m[1], sd[1], m[2], sd[2], m[3], sd[3]))
     return out
 allidx = np.arange(len(y)); first = {}
 for i, g in enumerate(grp): first.setdefault(g, i)
